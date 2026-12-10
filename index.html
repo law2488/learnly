@@ -2,75 +2,1128 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Learnly | Knowledge Has No Borders</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #101522;
-      color: white;
-      text-align: center;
-    }
-    header {
-      padding: 25px;
-      background: #171f32;
-      border-bottom: 1px solid #34476b;
-    }
-    h1 { color: #61c8ff; font-size: 38px; }
-    .hero { padding: 65px 20px; }
-    .hero p { color: #b8c6dc; }
-    .subjects {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 15px;
-      max-width: 850px;
-      margin: 30px auto;
-      padding: 15px;
-    }
-    .subject {
-      padding: 25px 10px;
-      background: #202c43;
-      border: 1px solid #39577e;
-      border-radius: 15px;
-    }
-    button {
-      padding: 13px 25px;
-      background: #168bd0;
-      color: white;
-      border: 0;
-      border-radius: 9px;
-      font-size: 16px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learnly | Knowledge Has No Borders</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #050b25;
+  --panel: #0c1940;
+  --blue: #087dff;
+  --cyan: #00d9ff;
+  --purple: #853cff;
+  --text: #f5f8ff;
+  --muted: #a8badf;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 20% 30%, #063d8c 0%, transparent 42%),
+    radial-gradient(ellipse at 85% 65%, #171052 0%, transparent 40%),
+    var(--bg);
+  color: var(--text);
+  font-family: Inter, Arial, sans-serif;
+  min-height: 100vh;
+}
+
+button { font-family: inherit; cursor: pointer; }
+
+button:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+.topbar {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 25px;
+  gap: 15px;
+  border-bottom: 1px solid #2459a0;
+  background: #07132ceF;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(15px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 23px;
+  font-weight: 800;
+  color: #55caff;
+}
+
+.brand-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: linear-gradient(135deg,#7443ff,#087dff);
+  color: white;
+}
+
+.topnav {
+  display: flex;
+  gap: 8px;
+}
+
+.topnav button {
+  color: #c8d8ff;
+  background: transparent;
+  border: 0;
+  padding: 12px 22px;
+  border-radius: 12px;
+  font-size: 15px;
+}
+
+.topnav button.active {
+  background: linear-gradient(120deg,#5734ff,#087dff);
+  box-shadow: 0 0 20px #513dff;
+  color: white;
+}
+
+.top-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.currency {
+  color: #fff;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.currency span { color: #ffd34e; }
+
+.icon-button {
+  background: #10234d;
+  border: 1px solid #315b9b;
+  color: white;
+  border-radius: 12px;
+  padding: 10px;
+  font-size: 19px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 205px minmax(0,1fr);
+  gap: 20px;
+  padding: 25px;
+  max-width: 1700px;
+  margin: auto;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  background: #0b1940d9;
+  border: 1px solid #234c91;
+  border-radius: 18px;
+  padding: 12px;
+  height: fit-content;
+  position: sticky;
+  top: 95px;
+}
+
+.side-link {
+  padding: 15px 12px;
+  border: 0;
+  border-radius: 11px;
+  background: transparent;
+  color: #a9c3f5;
+  text-align: left;
+  font-size: 14px;
+}
+
+.side-link span {
+  display: inline-block;
+  width: 28px;
+  font-size: 18px;
+}
+
+.side-link:hover, .side-link.active {
+  color: white;
+  background: linear-gradient(100deg,#4934ee,#075cbf);
+  box-shadow: 0 0 16px #284eff;
+}
+
+.side-link.premium { color: #ffc74e; }
+
+.upgrade {
+  margin-top: 20px;
+  padding: 14px 8px;
+  background: linear-gradient(100deg,#783cff,#145bff);
+  border: 1px solid #a78bff;
+  color: white;
+  border-radius: 12px;
+  font-weight: 700;
+}
+
+.main { min-width: 0; }
+
+.welcome {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.welcome-text {
+  padding: 14px 5px;
+}
+
+.welcome-text h2 {
+  margin: 0 0 12px;
+  font-size: 25px;
+}
+
+.welcome-text p { color: var(--muted); }
+
+.panel {
+  background: linear-gradient(135deg,#102d69e8,#10123eeb);
+  border: 1px solid #285fc0;
+  border-radius: 17px;
+  padding: 18px;
+  box-shadow: 0 0 18px #0751a522;
+}
+
+.panel-label {
+  color: #b5d9ff;
+  font-size: 13px;
+}
+
+.continue-card h2 {
+  color: #bd8cff;
+  margin: 12px 0 5px;
+}
+
+.continue-card p {
+  color: #a9bde9;
+  font-size: 13px;
+}
+
+.resume {
+  float: right;
+  padding: 10px 16px;
+  color: white;
+  background: #3025a9;
+  border: 1px solid #806cff;
+  border-radius: 10px;
+}
+
+.honor h2 {
+  color: var(--cyan);
+  font-size: 31px;
+  margin: 14px 0;
+}
+
+.honor strong { color: #45ffcc; }
+
+.content-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2.1fr) minmax(270px, 1fr);
+  gap: 20px;
+}
+
+.subject-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 14px;
+}
+
+.subject-card {
+  min-height: 165px;
+  position: relative;
+  overflow: hidden;
+  text-align: left;
+  color: white;
+  border-radius: 17px;
+  border: 1px solid #4776c6;
+  padding: 18px;
+  background: linear-gradient(130deg,#102f70,#071b48);
+  transition: .25s;
+}
+
+.subject-card:hover {
+  transform: translateY(-4px);
+  border-color: #36dcff;
+  box-shadow: 0 0 22px #087dff88;
+}
+
+.subject-card h3 {
+  position: relative;
+  z-index: 2;
+  margin: 0 0 7px;
+  font-size: 18px;
+}
+
+.subject-card p {
+  position: relative;
+  z-index: 2;
+  font-size: 12px;
+  color: #d1e4ff;
+  margin: 0;
+}
+
+.art {
+  position: absolute;
+  right: 12px;
+  bottom: 23px;
+  font-size: 64px;
+  opacity: .85;
+  filter: drop-shadow(0 0 13px #00aaff);
+}
+
+.arrow {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  background: #071a50;
+  border: 1px solid #7bbdff;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+}
+
+.math { background: linear-gradient(135deg,#06469b,#07153f); }
+.additional { background: linear-gradient(135deg,#17105c,#08265b); }
+.science { background: linear-gradient(135deg,#064e50,#081b48); }
+.english { background: linear-gradient(135deg,#46117d,#111948); }
+.stats { background: linear-gradient(135deg,#092a65,#17134c); }
+.agriculture { background: linear-gradient(135deg,#14533a,#10204b); }
+.commerce { background: linear-gradient(135deg,#263e81,#111842); }
+.history { background: linear-gradient(135deg,#563320,#14204c); }
+.social { background: linear-gradient(135deg,#064d8e,#111b54); }
+
+.right-column {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.widget h3 {
+  margin: 0 0 12px;
+  font-size: 19px;
+}
+
+.widget p {
+  color: #b3c6e8;
+  font-size: 13px;
+}
+
+.widget-button {
+  float: right;
+  padding: 9px 12px;
+  background: #192c71;
+  border: 1px solid #3954c6;
+  color: white;
+  border-radius: 9px;
+}
+
+.quiz-stats {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.stat {
+  text-align: center;
+  padding: 12px 4px;
+  background: #071839aa;
+  border-radius: 12px;
+}
+
+.stat .number {
+  font-size: 25px;
+  font-weight: 800;
+  margin: 6px 0;
+}
+
+.stat small {
+  color: #b4c7ed;
+  font-size: 11px;
+}
+
+.mini-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 5px;
+}
+
+.mini-stat {
+  background: #08183c;
+  border-radius: 10px;
+  padding: 12px 3px;
+  text-align: center;
+}
+
+.mini-stat b {
+  display: block;
+  font-size: 21px;
+  margin: 7px 0;
+}
+
+.mini-stat small {
+  color: #b8c9ed;
+  font-size: 10px;
+}
+
+.exam-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 8px;
+}
+
+.exam-grid button {
+  padding: 11px 3px;
+  color: #dceaff;
+  background: #11275b;
+  border: 1px solid #254d9a;
+  border-radius: 9px;
+  font-size: 12px;
+}
+
+.page {
+  display: none;
+  animation: appear .25s ease;
+}
+
+.page.active { display: block; }
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.page-heading {
+  margin: 10px 0 20px;
+  font-size: 27px;
+}
+
+.back-button {
+  background: #122c62;
+  border: 1px solid #3964aa;
+  color: white;
+  border-radius: 10px;
+  padding: 11px 16px;
+  margin-bottom: 20px;
+}
+
+.lesson-box {
+  background: linear-gradient(140deg,#102b62,#111640);
+  border: 1px solid #3163ad;
+  border-radius: 17px;
+  padding: 25px;
+  margin-bottom: 18px;
+}
+
+.lesson-box p { color: #b9c9e8; line-height: 1.7; }
+
+.action-button {
+  background: linear-gradient(100deg,#6c37ff,#087dff);
+  border: 0;
+  color: white;
+  border-radius: 10px;
+  padding: 13px 20px;
+  font-weight: 700;
+  margin: 5px;
+}
+
+.question {
+  font-size: 19px;
+  margin: 20px 0;
+}
+
+.answer {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: #132957;
+  color: white;
+  border: 1px solid #315c9d;
+  border-radius: 10px;
+  padding: 15px;
+  margin: 9px 0;
+}
+
+.answer:hover { border-color: var(--cyan); }
+
+.answer.correct { background: #075b49; }
+.answer.wrong { background: #702b43; }
+
+#feedback { margin: 15px 0; color: #55e9bd; }
+
+.progress-bar {
+  height: 9px;
+  background: #162b52;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 15px 0;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg,#00d9ff,#864bff);
+  width: 0%;
+  transition: .3s;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #718bb9;
+  font-size: 12px;
+}
+
+@media(max-width:1050px) {
+  .welcome { grid-template-columns: 1fr 1fr; }
+  .welcome-text { grid-column: 1/-1; }
+  .content-grid { grid-template-columns: 1fr; }
+  .right-column { display: grid; grid-template-columns: repeat(2,1fr); }
+}
+
+@media(max-width:700px) {
+  .topbar { padding: 10px; flex-wrap: wrap; }
+  .brand { font-size: 19px; }
+  .topnav { order: 3; width: 100%; justify-content: center; }
+  .topnav button { padding: 9px 16px; }
+  .top-right { gap: 7px; }
+  .currency { font-size: 12px; }
+  .layout { display: block; padding: 12px; }
+  .sidebar {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 5px;
+    padding: 7px;
+    margin-bottom: 15px;
+  }
+  .side-link {
+    text-align: center;
+    padding: 10px 2px;
+    font-size: 10px;
+  }
+  .side-link span {
+    display: block;
+    width: auto;
+    margin-bottom: 4px;
+  }
+  .upgrade { display: none; }
+  .welcome { gap: 9px; }
+  .welcome-text h2 { font-size: 21px; }
+  .panel { padding: 13px; }
+  .honor h2 { font-size: 24px; }
+  .subject-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+  .subject-card { min-height: 140px; padding: 13px; }
+  .subject-card h3 { font-size: 15px; }
+  .subject-card p { font-size: 10px; }
+  .art { font-size: 49px; }
+  .right-column { display: flex; }
+  .mini-stat b { font-size: 18px; }
+}
+
+@media(max-width:370px) {
+  .subject-grid { grid-template-columns: 1fr 1fr; }
+  .welcome { grid-template-columns: 1fr; }
+}
+</style>
 </head>
+
 <body>
-  <header>
-    <h1>LEARNLY</h1>
-    Knowledge Has No Borders
-  </header>
 
-  <main class="hero">
-    <h2>Learn. Compete. Discover.</h2>
-    <p>Your world of learning starts here.</p>
-    <button onclick="alert('Welcome to Learnly!')">
-      Explore Learnly
-    </button>
+<header class="topbar">
 
-    <h2>Explore Subjects</h2>
-    <section class="subjects">
-      <div class="subject">📐 Mathematics</div>
-      <div class="subject">🧬 Biology</div>
-      <div class="subject">⚗️ Chemistry</div>
-      <div class="subject">⚡ Physics</div>
-      <div class="subject">📚 English</div>
-      <div class="subject">🌍 Geography</div>
-      <div class="subject">📜 History</div>
-      <div class="subject">💼 Commerce</div>
-      <div class="subject">📊 Statistics</div>
-    </section>
-  </main>
+  <div class="brand">
+    <div class="brand-icon">✦</div>
+    LEARNLY
+  </div>
+
+  <nav class="topnav">
+    <button class="active" onclick="showPage('home',this)">Learn</button>
+    <button onclick="showPage('socialPage',this)">Social</button>
+    <button onclick="showPage('tutorPage',this)">Tutor</button>
+  </nav>
+
+  <div class="top-right">
+    <div class="currency"><span>🪙</span> <b id="coins">0</b></div>
+    <div class="currency">💎 8+</div>
+    <button class="icon-button" onclick="showPage('premiumPage')">👑</button>
+    <button class="icon-button" onclick="showPage('messagesPage')">✉</button>
+    <button class="icon-button" onclick="showPage('settingsPage')">⚙</button>
+  </div>
+
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+
+  <button class="side-link active" onclick="showPage('home',this)">
+    <span>⌂</span>Home
+  </button>
+
+  <button class="side-link" onclick="showPage('subjectsPage',this)">
+    <span>📚</span>Subjects
+  </button>
+
+  <button class="side-link" onclick="showPage('progressPage',this)">
+    <span>📈</span>Progress
+  </button>
+
+  <button class="side-link" onclick="showPage('leaderPage',this)">
+    <span>🏆</span>Leaderboard
+  </button>
+
+  <button class="side-link premium" onclick="showPage('premiumPage',this)">
+    <span>👑</span>Premium
+  </button>
+
+  <button class="side-link" onclick="showPage('settingsPage',this)">
+    <span>⚙</span>Settings
+  </button>
+
+  <button class="side-link" onclick="showPage('home',this)">
+    <span>↪</span>Logout
+  </button>
+
+  <button class="upgrade" onclick="showPage('premiumPage')">
+    👑 Upgrade to Premium
+  </button>
+
+</aside>
+
+<main class="main">
+
+<!-- HOME PAGE -->
+
+<section id="home" class="page active">
+
+  <div class="welcome">
+
+    <div class="welcome-text">
+      <h2>⌂ Dashboard</h2>
+      <h3>Welcome back, Law! 👑</h3>
+      <p>Keep learning. Keep winning.</p>
+      <small style="color:#65caff">Level 7 • Learner</small>
+    </div>
+
+    <div class="panel continue-card">
+      <div class="panel-label">📈 Continue where you left off</div>
+      <button class="resume" onclick="openSubject('Mathematics')">Resume →</button>
+      <h2>Mathematics</h2>
+      <p>Algebra • Quadratics</p>
+    </div>
+
+    <div class="panel honor">
+      <div class="panel-label">📈 Your Honor Score</div>
+      <h2>100 / 100</h2>
+      <strong>♛ Excellent!</strong>
+    </div>
+
+  </div>
+
+  <div class="content-grid">
+
+    <div class="subject-grid">
+
+      <button class="subject-card math" onclick="openSubject('Mathematics')">
+        <h3>Mathematics</h3>
+        <p>Numbers • Algebra • Trigonometry</p>
+        <div class="art">🧮</div><div class="arrow">→</div>
+      </button>
+
+      <button class="subject-card additional" onclick="openSubject('Additional Mathematics')">
+        <h3>Additional Mathematics</h3>
+        <p>Advanced Concepts</p>
+        <div class="art">∫</div><div class="arrow">→</div>
+      </button>
+
+      <button class="subject-card science" onclick="openSubject('Sciences')">
+        <h3>Sciences</h3>
+        <p>Biology • Chemistry • Physics</p>
+        <div class="art">🔬</div><div class="arrow">→</div>
+      </button>
+
+      <button class="subject-card english" onclick="openSubject('English')">
+        <h3>English</h3>
+        <p>Grammar • Literature</p>
+        <div class="art">📚</div><div class="arrow">→</div>
+      </button>
+
+      <button class="subject-card stats" onclick="openSubject('Statistics')">
+        <h3>Statistics</h3>
+        <p>Data • Analysis • Graphs</p>
+        <div class="art">📊</div><div class="arrow">→</div>
+      </button>
+
+      <button class="subject-card agriculture" onclick="openSubject('Agriculture')">
+        <h3>Agriculture</h3>
+        <p>Farming • Crop Science</p>
+        <div class="art">🌱</div><div class="arrow">→</div>
+      </button>
+
+      <button class="subject-card commerce" onclick="openSubject('Commerce')">
+        <h3>Commerce</h3>
+        <p>Business • Trade</p>
+        <div class="art">📈</div><div class="arrow">→</div>
+      </button>
+
+      <button class="subject-card history" onclick="openSubject('History')">
+        <h3>History</h3>
+        <p>Past • Civilisations</p>
+        <div class="art">🏛️</div><div class="arrow">→</div>
+      </button>
+
+      <button class="subject-card social" onclick="openSubject('Social Studies')">
+        <h3>Social Studies</h3>
+        <p>People • Society</p>
+        <div class="art">🌍</div><div class="arrow">→</div>
+      </button>
+
+    </div>
+
+    <div class="right-column">
+
+      <div class="panel widget">
+        <button class="widget-button" onclick="startQuiz()">Take a Quiz →</button>
+        <h3>⚡ Quiz Hub</h3>
+        <p>Test your knowledge and earn XP!</p>
+
+        <div class="quiz-stats">
+          <div class="stat">
+            <div>◉</div>
+            <div class="number" id="quizProgress">0%</div>
+            <small>Progress</small>
+          </div>
+          <div class="stat">
+            <div>⭐</div>
+            <div class="number" id="xp">0</div>
+            <small>XP</small>
+          </div>
+          <div class="stat">
+            <div>🏆</div>
+            <div class="number">56</div>
+            <small>Rank</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel widget">
+        <button class="widget-button" onclick="showPage('progressPage')">View All →</button>
+        <h3>👥 Your Stats</h3>
+        <div class="mini-grid">
+          <div class="mini-stat">📘<b id="lessons">0</b><small>Lessons</small></div>
+          <div class="mini-stat">✔<b id="correct">0</b><small>Correct</small></div>
+          <div class="mini-stat">🎯<b id="accuracy">0%</b><small>Accuracy</small></div>
+          <div class="mini-stat">🔥<b>0</b><small>Day Streak</small></div>
+        </div>
+      </div>
+
+      <div class="panel widget">
+        <h3>🏆 Exam Hub</h3>
+        <p>Challenge yourself with exam-style questions.</p>
+        <div class="exam-grid">
+          <button onclick="openSubject('Mathematics')">🧮 Maths</button>
+          <button onclick="openSubject('Sciences')">🧪 Sciences</button>
+          <button onclick="openSubject('English')">📕 English</button>
+          <button onclick="openSubject('Commerce')">💼 Commerce</button>
+          <button onclick="openSubject('History')">🏛 History</button>
+          <button onclick="openSubject('Statistics')">📊 Statistics</button>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- SUBJECTS PAGE -->
+
+<section id="subjectsPage" class="page">
+  <h2 class="page-heading">📚 Explore Subjects</h2>
+  <p style="color:#a8badf">Choose a subject and begin learning.</p>
+  <div id="allSubjects" class="subject-grid"></div>
+</section>
+
+<!-- INDIVIDUAL SUBJECT PAGE -->
+
+<section id="subjectPage" class="page">
+  <button class="back-button" onclick="showPage('home')">← Back to Dashboard</button>
+  <div class="lesson-box">
+    <div style="font-size:45px" id="subjectIcon">📚</div>
+    <h1 id="subjectName">Subject</h1>
+    <p id="subjectInfo">Your learning journey starts here.</p>
+  </div>
+
+  <div class="lesson-box">
+    <h2>📖 Lessons</h2>
+    <p>Learning materials and structured lessons will be added here.</p>
+    <button class="action-button" onclick="alert('Lesson library is coming soon!')">Explore Lessons</button>
+  </div>
+
+  <div class="lesson-box">
+    <h2>⚡ Practice</h2>
+    <p>Test your understanding and earn experience points.</p>
+    <button class="action-button" onclick="startQuiz()">Start Practice</button>
+  </div>
+</section>
+
+<!-- QUIZ PAGE -->
+
+<section id="quizPage" class="page">
+  <button class="back-button" onclick="showPage('home')">← Dashboard</button>
+  <div class="lesson-box">
+    <h1>⚡ Learnly Quiz Hub</h1>
+    <p>Answer correctly to earn XP!</p>
+    <div class="progress-bar"><div id="quizBar" class="progress-fill"></div></div>
+    <p id="questionNumber">Question 1</p>
+    <h2 class="question" id="questionText"></h2>
+    <div id="answers"></div>
+    <div id="feedback"></div>
+    <button id="nextButton" class="action-button" onclick="nextQuestion()" style="display:none">Next Question →</button>
+  </div>
+</section>
+
+<!-- PROGRESS PAGE -->
+
+<section id="progressPage" class="page">
+  <h2 class="page-heading">📈 Your Learning Progress</h2>
+  <div class="lesson-box">
+    <h2>Learning Statistics</h2>
+    <div class="mini-grid">
+      <div class="mini-stat">📘<b id="pLessons">0</b><small>Lessons</small></div>
+      <div class="mini-stat">⭐<b id="pXP">0</b><small>XP earned</small></div>
+      <div class="mini-stat">✔<b id="pCorrect">0</b><small>Correct</small></div>
+      <div class="mini-stat">🎯<b id="pAccuracy">0%</b><small>Accuracy</small></div>
+    </div>
+    <p>Your progress updates as you complete quizzes.</p>
+  </div>
+</section>
+
+<!-- LEADERBOARD -->
+
+<section id="leaderPage" class="page">
+  <h2 class="page-heading">🏆 Global Leaderboard</h2>
+  <div class="lesson-box">
+    <h2>Top Learners</h2>
+    <p>🥇 1. Alex — 12,500 XP</p>
+    <p>🥈 2. Jordan — 11,800 XP</p>
+    <p>🥉 3. Taylor — 10,900 XP</p>
+    <hr style="border-color:#31518a">
+    <h3>👑 You — Current XP: <span id="leaderXP">0</span></h3>
+    <p style="color:#a8badf">Demo leaderboard. Global rankings will require a connected database.</p>
+  </div>
+</section>
+
+<!-- PREMIUM -->
+
+<section id="premiumPage" class="page">
+  <h2 class="page-heading">👑 Learnly Premium</h2>
+  <div class="lesson-box">
+    <h1 style="color:#d3a5ff">Unlock More Possibilities</h1>
+    <p>Explore the future of your learning journey.</p>
+    <h3>Premium features planned:</h3>
+    <p>✨ Exclusive themes</p>
+    <p>📚 Advanced learning resources</p>
+    <p>🏆 Special tournament rewards</p>
+    <p>📊 Detailed learning analytics</p>
+    <p>🎓 Enhanced study tools</p>
+    <button class="action-button" onclick="alert('Premium subscriptions are not available yet.')">Coming Soon</button>
+  </div>
+</section>
+
+<!-- SOCIAL -->
+
+<section id="socialPage" class="page">
+  <h2 class="page-heading">🌍 Learnly Social</h2>
+  <div class="lesson-box">
+    <h2>Connect. Share. Compete.</h2>
+    <p>School communities and learner connections are coming soon.</p>
+  </div>
+</section>
+
+<!-- TUTOR -->
+
+<section id="tutorPage" class="page">
+  <h2 class="page-heading">🎓 Learnly Tutor</h2>
+  <div class="lesson-box">
+    <h2>Your Personal Learning Space</h2>
+    <p>Ask questions, explore explanations and improve your understanding.</p>
+    <button class="action-button" onclick="alert('AI Tutor integration is coming soon!')">Open Tutor</button>
+  </div>
+</section>
+
+<!-- SETTINGS -->
+
+<section id="settingsPage" class="page">
+  <h2 class="page-heading">⚙ Settings</h2>
+  <div class="lesson-box">
+    <h2>Account Settings</h2>
+    <p>Student: Lawrence</p>
+    <p>Account type: Learner</p>
+    <p>Platform: Learnly</p>
+    <button class="action-button" onclick="alert('Account management will be available soon.')">Manage Account</button>
+  </div>
+</section>
+
+<!-- MESSAGES -->
+
+<section id="messagesPage" class="page">
+  <h2 class="page-heading">✉ Messages</h2>
+  <div class="lesson-box">
+    <h2>Your Inbox</h2>
+    <p>You have no new messages.</p>
+    <p>Messaging will be enabled when student accounts are connected.</p>
+  </div>
+</section>
+
+</main>
+</div>
+
+<footer>
+  LEARNLY © 2026 • Knowledge Has No Borders
+</footer>
+
+<script>
+
+const subjects = [
+  ["Mathematics","📐","Numbers • Algebra • Trigonometry"],
+  ["Additional Mathematics","∫","Advanced Mathematics"],
+  ["Biology","🧬","Life • Cells • Organisms"],
+  ["Chemistry","⚗️","Matter • Reactions"],
+  ["Physics","⚡","Energy • Forces • Motion"],
+  ["English","📚","Grammar • Literature"],
+  ["Geography","🌍","People • Places • Environment"],
+  ["History","🏛️","Past • Civilisations"],
+  ["Commerce","💼","Business • Trade"],
+  ["Statistics","📊","Data • Analysis • Graphs"],
+  ["Agriculture","🌱","Farming • Crop Science"],
+  ["Social Studies","🌐","People • Society"]
+];
+
+let currentSubject = "Mathematics";
+let xp = 0;
+let correct = 0;
+let answered = 0;
+let lessons = 0;
+let questionIndex = 0;
+let locked = false;
+
+const questions = [
+  {
+    subject:"Mathematics",
+    question:"Solve: 6x + 5 = 23",
+    answers:["x = 2","x = 3","x = 4","x = 5"],
+    correct:1
+  },
+  {
+    subject:"Biology",
+    question:"Which organelle is responsible for photosynthesis?",
+    answers:["Mitochondrion","Nucleus","Chloroplast","Ribosome"],
+    correct:2
+  },
+  {
+    subject:"Chemistry",
+    question:"What is the chemical symbol for oxygen?",
+    answers:["O","Ox","Og","O2"],
+    correct:0
+  },
+  {
+    subject:"Physics",
+    question:"What is the SI unit of force?",
+    answers:["Joule","Newton","Watt","Pascal"],
+    correct:1
+  },
+  {
+    subject:"English",
+    question:"Which word is a noun?",
+    answers:["Quickly","Beautiful","Happiness","Run"],
+    correct:2
+  },
+  {
+    subject:"Statistics",
+    question:"What is the mean of 2, 4, 6, 8?",
+    answers:["4","5","6","8"],
+    correct:1
+  },
+  {
+    subject:"Commerce",
+    question:"What is a premium in insurance?",
+    answers:["An insurance payment","A bank loan","A business profit","A tax"],
+    correct:0
+  },
+  {
+    subject:"History",
+    question:"Which civilisation built the pyramids of Giza?",
+    answers:["Roman","Greek","Ancient Egyptian","Persian"],
+    correct:2
+  }
+];
+
+function showPage(id,button) {
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+
+  const target = document.getElementById(id);
+  if(target) target.classList.add("active");
+
+  document.querySelectorAll(".side-link").forEach(b=>b.classList.remove("active"));
+  if(button && button.classList.contains("side-link")) {
+    button.classList.add("active");
+  }
+
+  if(id==="progressPage") updateStats();
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function openSubject(name) {
+  currentSubject = name;
+
+  const subject = subjects.find(s=>s[0]===name);
+
+  document.getElementById("subjectName").textContent = name;
+  document.getElementById("subjectIcon").textContent = subject ? subject[1] : "📚";
+  document.getElementById("subjectInfo").textContent =
+    subject ? subject[2] : "Explore your learning journey.";
+
+  showPage("subjectPage");
+}
+
+function createSubjectCards() {
+  const container = document.getElementById("allSubjects");
+
+  subjects.forEach(s=>{
+    const card = document.createElement("button");
+    card.className = "subject-card";
+    card.innerHTML =
+      "<h3>"+s[0]+"</h3><p>"+s[2]+"</p><div class='art'>"+s[1]+"</div><div class='arrow'>→</div>";
+    card.onclick = ()=>openSubject(s[0]);
+    container.appendChild(card);
+  });
+}
+
+function startQuiz() {
+  questionIndex = 0;
+  locked = false;
+  showPage("quizPage");
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = questions[questionIndex];
+
+  document.getElementById("questionNumber").textContent =
+    "Question "+(questionIndex+1)+" of "+questions.length;
+
+  document.getElementById("questionText").textContent = q.question;
+  document.getElementById("feedback").textContent = "";
+  document.getElementById("nextButton").style.display = "none";
+  document.getElementById("quizBar").style.width =
+    (questionIndex/questions.length*100)+"%";
+
+  const container = document.getElementById("answers");
+  container.innerHTML = "";
+
+  q.answers.forEach((answer,index)=>{
+    const btn = document.createElement("button");
+    btn.className = "answer";
+    btn.textContent = answer;
+    btn.onclick = ()=>checkAnswer(index,btn);
+    container.appendChild(btn);
+  });
+
+  locked = false;
+}
+
+function checkAnswer(index,button) {
+  if(locked) return;
+  locked = true;
+  answered++;
+
+  const q = questions[questionIndex];
+  const all = document.querySelectorAll(".answer");
+
+  if(index===q.correct) {
+    correct++;
+    xp += 10;
+    button.classList.add("correct");
+    document.getElementById("feedback").textContent = "Correct! +10 XP 🎉";
+  } else {
+    button.classList.add("wrong");
+    all[q.correct].classList.add("correct");
+    document.getElementById("feedback").textContent =
+      "Not quite! The correct answer is "+q.answers[q.correct];
+  }
+
+  all.forEach(b=>b.disabled=true);
+
+  document.getElementById("nextButton").style.display = "inline-block";
+  updateStats();
+}
+
+function nextQuestion() {
+  questionIndex++;
+
+  if(questionIndex>=questions.length) {
+    document.getElementById("questionText").textContent = "Quiz completed! 🎉";
+    document.getElementById("questionNumber").textContent = "Final results";
+    document.getElementById("answers").innerHTML =
+      "<h2>"+correct+" / "+questions.length+" correct</h2><p>You earned "+(correct*10)+" XP in this quiz!</p>";
+    document.getElementById("feedback").textContent = "Keep learning. Keep winning!";
+    document.getElementById("nextButton").textContent = "Back to Dashboard";
+    document.getElementById("nextButton").onclick = ()=> {
+      document.getElementById("nextButton").textContent = "Next Question →";
+      document.getElementById("nextButton").onclick = nextQuestion;
+      showPage("home");
+    };
+    document.getElementById("quizBar").style.width = "100%";
+    return;
+  }
+
+  renderQuestion();
+}
+
+function updateStats() {
+  document.getElementById("coins").textContent = (xp*2).toLocaleString();
+  document.getElementById("xp").textContent = xp;
+  document.getElementById("leaderXP").textContent = xp;
+  document.getElementById("correct").textContent = correct;
+  document.getElementById("lessons").textContent = lessons;
+  document.getElementById("accuracy").textContent =
+    answered ? Math.round(correct/answered*100)+"%" : "0%";
+  document.getElementById("quizProgress").textContent =
+    answered ? Math.round(answered/questions.length*100)+"%" : "0%";
+
+  document.getElementById("pLessons").textContent = lessons;
+  document.getElementById("pXP").textContent = xp;
+  document.getElementById("pCorrect").textContent = correct;
+  document.getElementById("pAccuracy").textContent =
+    answered ? Math.round(correct/answered*100)+"%" : "0%";
+}
+
+createSubjectCards();
+updateStats();
+
+</script>
+
 </body>
 </html>
+
